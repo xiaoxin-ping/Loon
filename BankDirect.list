@@ -1,0 +1,107 @@
+# Loon 银行 / 支付宝 直连排除规则
+# 适用: Loon iOS / tvOS
+# 用途: 银行 App 和支付宝走 DIRECT 直连, 不走代理, 避免风控 / 验证码 / 无法登录
+# 用法 1 - 远程规则: Loon > 配置 > 规则 > 远程规则, 添加此文件链接, policy=DIRECT
+# 用法 2 - 本地规则: 把下面内容复制到 [Rule] 里, 并在每行末尾加上 ,DIRECT
+# 注意: 一定要放在 AI / Proxy / 通用规则前面, Loon 是从上往下匹配, 放后面就没用了
+# 更新: 2026-12-05
+
+# ============================================================
+# --- 支付宝 (临时排除) ---
+# 以后想让支付宝再走代理, 直接删掉这一整段就行
+# ============================================================
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipay.cn
+DOMAIN-SUFFIX,alipay.com.cn
+DOMAIN-SUFFIX,alipayobjects.com
+DOMAIN-SUFFIX,alipayplus.com
+DOMAIN-SUFFIX,zhifubao.com
+DOMAIN-SUFFIX,antgroup.com
+DOMAIN-SUFFIX,antfin.com
+DOMAIN-SUFFIX,mybank.cn
+
+# ============================================================
+# --- 银联 / 云闪付 ---
+# ============================================================
+DOMAIN-SUFFIX,unionpay.com
+DOMAIN-SUFFIX,unionpayintl.com
+DOMAIN-SUFFIX,unionpaysecure.com
+DOMAIN-SUFFIX,95516.com
+DOMAIN-SUFFIX,95516.net
+DOMAIN-SUFFIX,cloudquickpass.com
+
+# ============================================================
+# --- 国有大行 ---
+# ============================================================
+# 工商银行
+DOMAIN-SUFFIX,icbc.com.cn
+DOMAIN-SUFFIX,icbc.com
+# 建设银行
+DOMAIN-SUFFIX,ccb.com
+DOMAIN-SUFFIX,ccb.com.cn
+# 农业银行
+DOMAIN-SUFFIX,abchina.com
+DOMAIN-SUFFIX,abchina.com.cn
+# 中国银行
+DOMAIN-SUFFIX,boc.cn
+DOMAIN-SUFFIX,bankofchina.com
+# 交通银行
+DOMAIN-SUFFIX,bankcomm.com
+DOMAIN-SUFFIX,bankcomm.cn
+DOMAIN-SUFFIX,95559.com.cn
+# 邮储银行
+DOMAIN-SUFFIX,psbc.com
+DOMAIN-SUFFIX,psbc.com.cn
+
+# ============================================================
+# --- 股份制银行 ---
+# ============================================================
+# 招商银行
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,cmb.com.cn
+# 中信银行
+DOMAIN-SUFFIX,ecitic.com
+DOMAIN-SUFFIX,citicbank.com
+# 民生银行
+DOMAIN-SUFFIX,cmbc.com.cn
+DOMAIN-SUFFIX,cmbc.com
+# 光大银行
+DOMAIN-SUFFIX,cebbank.com
+# 浦发银行
+DOMAIN-SUFFIX,spdb.com.cn
+DOMAIN-SUFFIX,spdb.com
+# 平安银行
+DOMAIN-SUFFIX,pingan.com
+DOMAIN-SUFFIX,pingan.com.cn
+DOMAIN-SUFFIX,bank.pingan.com
+# 华夏银行
+DOMAIN-SUFFIX,hxb.com.cn
+# 兴业银行
+DOMAIN-SUFFIX,cib.com.cn
+# 广发银行
+DOMAIN-SUFFIX,cgbchina.com.cn
+# 浙商银行
+DOMAIN-SUFFIX,czbank.com
+# 渤海银行
+DOMAIN-SUFFIX,cbhb.com.cn
+# 恒丰银行
+DOMAIN-SUFFIX,hfbank.com.cn
+
+# ============================================================
+# --- 城商行 / 其他常用 ---
+# ============================================================
+# 上海银行
+DOMAIN-SUFFIX,bankofshanghai.com
+# 北京银行
+DOMAIN-SUFFIX,bankofbeijing.com.cn
+# 江苏银行
+DOMAIN-SUFFIX,jsbchina.cn
+# 南京银行
+DOMAIN-SUFFIX,njcb.com.cn
+# 宁波银行
+DOMAIN-SUFFIX,nbcb.com.cn
+DOMAIN-SUFFIX,nbcb.cn
+# 徽商银行
+DOMAIN-SUFFIX,hsbank.com.cn
+# 中国人民银行 / 征信相关
+DOMAIN-SUFFIX,pbc.gov.cn

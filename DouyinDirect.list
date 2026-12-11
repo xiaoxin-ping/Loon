@@ -1,0 +1,45 @@
+# Loon 抖音直连排除规则
+# 适用: Loon iOS / tvOS
+# 用途: 抖音走 DIRECT 直连, 不走代理, 避免定位 / IP 不一致导致限流、无法加载、直播卡顿
+# 用法 1 - 远程规则: Loon > 配置 > 规则 > 远程规则, 添加此文件链接, policy=DIRECT
+# 用法 2 - 本地规则: 把下面内容复制到 [Rule] 里, 并在每行末尾加上 ,DIRECT
+# 注意: 一定要放在 AI / Proxy / 通用规则前面, Loon 是从上往下匹配, 放后面就没用了
+# 更新: 2026-12-11
+
+# ============================================================
+# --- 抖音主域名 ---
+# ============================================================
+DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,douyin.com.cn
+DOMAIN-SUFFIX,douyinec.com
+DOMAIN-SUFFIX,iesdouyin.com
+DOMAIN-SUFFIX,amemv.com
+
+# ============================================================
+# --- 抖音 CDN / 图片 / 视频 ---
+# ============================================================
+DOMAIN-SUFFIX,douyincdn.com
+DOMAIN-SUFFIX,douyinpic.com
+DOMAIN-SUFFIX,douyinstatic.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,byteimg.com
+DOMAIN-SUFFIX,bytecdn.cn
+DOMAIN-SUFFIX,toutiaocdn.com
+DOMAIN-SUFFIX,toutiaocdn.cn
+
+# ============================================================
+# --- 字节跳动通用域名 ---
+# 注意: snssdk.com / pstatp.com 是字节系 App 共用的 SDK 和 CDN,
+# 抖音、今日头条、西瓜视频等都会用到, 直连后这些 App 也会一起走直连
+# ============================================================
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,pstatp.com
+DOMAIN-SUFFIX,bytedance.com
+DOMAIN-SUFFIX,bytedance.net
+
+# ============================================================
+# --- 抖音相关: 直播 / 电商 / 火山 ---
+# ============================================================
+DOMAIN-SUFFIX,ixigua.com
+DOMAIN-SUFFIX,huoshan.com
+DOMAIN-SUFFIX,oceanengine.com
